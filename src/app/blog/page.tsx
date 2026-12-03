@@ -2,17 +2,23 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { articles } from "@/data/articles";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog - VG Media",
   description: "Tipy, novinky a know-how ze světa performance marketingu a AI reklamy.",
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (
     <div>
       <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <h1 className="text-4xl font-bold tracking-tight text-zinc-900">Blog</h1>
+        <p className="mt-4 max-w-2xl text-lg leading-8 text-zinc-600">
+          Tipy, novinky a know-how ze světa performance marketingu a AI reklamy.
+        </p>
+        <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((article) => (
             <Link
               key={article.id}

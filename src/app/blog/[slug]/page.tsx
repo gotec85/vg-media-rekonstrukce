@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { articles } from "@/data/articles";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -20,10 +21,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Blog - VG Media" };
   }
 
-  return {
+  return pageMetadata({
     title: `${article.title} - VG Media`,
     description: article.excerpt,
-  };
+    path: `/blog/${article.id}`,
+    type: "article",
+    image: article.image ? { url: article.image, alt: article.imageAlt ?? article.title } : undefined,
+  });
 }
 
 export default async function BlogArticlePage({ params }: Props) {

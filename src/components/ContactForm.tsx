@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -116,6 +117,14 @@ export default function ContactForm() {
       >
         {status === "sending" ? "Odesílám…" : "Odeslat zprávu"}
       </button>
+
+      <p className="text-xs leading-5 text-zinc-500">
+        Údaje z formuláře použijeme jen k tomu, abychom vám mohli odpovědět a připravit nabídku. Více v{" "}
+        <Link href="/ochrana-osobnich-udaju" className="underline hover:text-brand">
+          zásadách ochrany osobních údajů
+        </Link>
+        .
+      </p>
     </form>
   );
 }
