@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Kontakt - VG Media",
   description: "Kontaktujte VG Media, probereme váš projekt.",
-};
+  path: "/kontakt",
+});
 
 export default function KontaktPage() {
   return (

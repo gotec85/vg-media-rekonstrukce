@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { services, type Offering } from "@/data/services";
 import ImageMarquee from "@/components/ImageMarquee";
 import VideoGrid from "@/components/VideoGrid";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -22,10 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Služby - VG Media" };
   }
 
-  return {
+  return pageMetadata({
     title: `${service.title} - VG Media`,
     description: service.description,
-  };
+    path: `/sluzby/${service.id}`,
+    image: service.image ? { url: service.image, alt: service.imageAlt ?? service.title } : undefined,
+  });
 }
 
 function OfferingIcon({ icon }: { icon: Offering["icon"] }) {

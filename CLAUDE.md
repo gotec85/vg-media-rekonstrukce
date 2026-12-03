@@ -143,6 +143,19 @@ Doplňkové reference dohledané pro AI/performance pozicionování:
 - [ ] Potvrdit orientační minimální rozpočet klienta pro sekci "s kým spolupracujeme" (pokud se do toho půjde, viz sekce 5)
 - [x] Kontaktní formulář na /kontakt je hotový (jméno, e-mail, telefon nepovinně, zpráva) — posílá se přes serverless endpoint `/api/kontakt` pomocí knihovny Resend. **Než bude reálně fungovat, Martin musí:** 1) založit účet na resend.com, 2) vygenerovat API klíč, 3) přidat ho jako proměnnou prostředí `RESEND_API_KEY` v nastavení Vercel projektu (a případně do `.env.local`, pokud chce testovat lokálně přes `npm run dev`). Bez tohoto klíče formulář zobrazí uživateli chybovou hlášku a e-mail se neodešle. Odesílá se prozatím z testovací adresy `onboarding@resend.dev` (funguje bez ověřování domény) — až Martin ověří doménu vgmedia.cz v Resendu, přepnout `from` na adresu na vlastní doméně (např. `web@vgmedia.cz`).
 
+### Kontrola webu 3. 12. 2026 (report `2026-12-03-report.md`)
+Hotovo: stránka `/ochrana-osobnich-udaju` (formulář + Meta aplikace) s odkazem pod formulářem a v patičce, `robots.txt` + `sitemap.xml` (`src/app/robots.ts`, `src/app/sitemap.ts`, generuje se ze `services`/`articles`), Open Graph + Twitter + canonical na všech stránkách přes helper `pageMetadata()` v `src/lib/seo.ts` (výchozí obrázek `public/og-image.jpg` 1200×630), H1 na `/blog`.
+
+Zbývá dodělat:
+- [ ] **IČO a sídlo** (zákonná povinnost) - Martin dodá. Doplnit do patičky (`src/components/Footer.tsx`) i do sekce „Kdo vaše údaje zpracovává“ v `src/app/ochrana-osobnich-udaju/page.tsx`.
+- [ ] Martin potvrdí texty v zásadách: lhůta smazání nevyřízených poptávek „nejpozději do 1 roku“ a předání do USA (Vercel, Resend) přes EU-US Data Privacy Framework / standardní smluvní doložky - neověřeno.
+- [ ] V nastavení Meta aplikace (App ID 1673360010603671) přepsat URL zásad na `https://www.vgmedia.cz/ochrana-osobnich-udaju` (stará `/ochrana-osobnich-udaju.html` vrací 404).
+- [ ] Ověřit ručně: loga klientů v pásu se na telefonu všechna načtou; tlačítko „Naše služby“ (#co-delame) a odkaz `/kontakt#form` skočí na správné místo.
+- [ ] Poslat zkušební poptávku přes formulář a ověřit, že dorazí na info@vgmedia.cz (vyžaduje `RESEND_API_KEY` ve Vercelu).
+- [ ] Po nasazení: odeslat sitemap v Google Search Console, otestovat náhled sdílení (developers.facebook.com/tools/debug).
+- [ ] Pokud se přidá GA / Meta Pixel, je nutná cookie lišta a úprava sekce „Cookies“ v zásadách.
+- [ ] Spustit `/security-review` (formulář s osobními údaji, endpoint `/api/kontakt` nemá rate limiting).
+
 ## 10. Poznámka pro Claude
 
 Při jakékoliv práci na tomto webu:
